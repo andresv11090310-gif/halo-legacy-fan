@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Halo Fan Page</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap');
+
+    :root {
+      --halo-blue: #00c8ff;
+      --halo-gold: #d4a017;
+      --halo-dark: #050d1a;
+      --halo-panel: #0a1628;
+      --halo-border: #1a3a5c;
+      --halo-glow: rgba(0, 200, 255, 0.15);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--halo-dark);
+      color: #cce8ff;
+      font-family: 'Rajdhani', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animated starfield background */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: 
+        radial-gradient(ellipse at 20% 50%, rgba(0,50,100,0.3) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(0,30,80,0.3) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* HERO */
+    header {
+      position: relative;
+      text-align: center;
+      padding: 80px 20px 60px;
+      border-bottom: 1px solid var(--halo-border);
+      background: linear-gradient(180deg, rgba(0,20,50,0.8) 0%, transparent 100%);
+      z-index: 1;
+    }
+
+    .spartan-emblem {
+      font-size: 80px;
+      margin-bottom: 16px;
+      filter: drop-shadow(0 0 20px var(--halo-blue));
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { filter: drop-shadow(0 0 20px var(--halo-blue)); }
+      50% { filter: drop-shadow(0 0 40px var(--halo-blue)) drop-shadow(0 0 60px rgba(0,200,255,0.4)); }
+    }
+
+    header h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2rem, 6vw, 4.5rem);
+      font-weight: 900;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 0 30px var(--halo-blue), 0 0 60px rgba(0,200,255,0.3);
+    }
+
+    header h1 span {
+      color: var(--halo-blue);
+    }
+
+    .tagline {
+      margin-top: 12px;
+      font-size: 1.1rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--halo-gold);
+      opacity: 0.85;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 20px;
+      background: rgba(0,10,30,0.9);
+      border-bottom: 1px solid var(--halo-border);
+      flex-wrap: wrap;
+      z-index: 1;
+      position: relative;
+    }
+
+    nav a {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--halo-blue);
+      text-decoration: none;
+      padding: 8px 20px;
+      border: 1px solid var(--halo-border);
+      transition: all 0.2s ease;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    }
+
+    nav a:hover {
+      background: var(--halo-glow);
+      border-color: var(--halo-blue);
+      color: #fff;
+      box-shadow: 0 0 15px rgba(0,200,255,0.3);
+    }
+
+    /* MAIN */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 60px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* SECTION TITLE */
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--halo-blue);
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 40px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--halo-border);
+    }
+
+    /* LORE CARD */
+    .lore-block {
+      background: var(--halo-panel);
+      border: 1px solid var(--halo-border);
+      border-left: 3px solid var(--halo-blue);
+      padding: 30px;
+      margin-bottom: 50px;
+      position: relative;
+    }
+
+    .lore-block::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 40px; height: 40px;
+      border-top: 1px solid var(--halo-blue);
+      border-right: 1px solid var(--halo-blue);
+    }
+
+    .lore-block p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #a8c8e8;
+    }
+
+    /* GAMES GRID */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 60px;
+    }
+
+    .game-card {
+      background: var(--halo-panel);
+      border: 1px solid var(--halo-border);
+      padding: 24px 20px;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+    }
+
+    .game-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--halo-blue);
+      transition: width 0.3s ease;
+    }
+
+    .game-card:hover {
+      border-color: var(--halo-blue);
+      background: rgba(0, 200, 255, 0.05);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(0,200,255,0.1);
+    }
+
+    .game-card:hover::after {
+      width: 100%;
+    }
+
+    .game-num {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--halo-blue);
+      opacity: 0.3;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .game-card h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .game-card p {
+      font-size: 0.9rem;
+      color: #7a9abb;
+      line-height: 1.5;
+    }
+
+    .game-year {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: var(--halo-gold);
+    }
+
+    /* CHARACTERS */
+    .chars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 60px;
+    }
+
+    .char-card {
+      background: var(--halo-panel);
+      border: 1px solid var(--halo-border);
+      padding: 28px 24px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      transition: all 0.25s ease;
+    }
+
+    .char-card:hover {
+      border-color: var(--halo-blue);
+      box-shadow: 0 0 20px rgba(0,200,255,0.08);
+    }
+
+    .char-icon {
+      font-size: 2.5rem;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 8px var(--halo-blue));
+    }
+
+    .char-card h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.85rem;
+      color: #fff;
+      margin-bottom: 6px;
+      letter-spacing: 0.05em;
+    }
+
+    .char-card p {
+      font-size: 0.9rem;
+      color: #7a9abb;
+      line-height: 1.6;
+    }
+
+    /* QUOTE */
+    .quote-block {
+      text-align: center;
+      padding: 50px 40px;
+      background: var(--halo-panel);
+      border: 1px solid var(--halo-border);
+      margin-bottom: 60px;
+      position: relative;
+    }
+
+    .quote-block::before,
+    .quote-block::after {
+      content: '';
+      position: absolute;
+      width: 50px; height: 50px;
+    }
+
+    .quote-block::before {
+      top: 0; left: 0;
+      border-top: 2px solid var(--halo-blue);
+      border-left: 2px solid var(--halo-blue);
+    }
+
+    .quote-block::after {
+      bottom: 0; right: 0;
+      border-bottom: 2px solid var(--halo-blue);
+      border-right: 2px solid var(--halo-blue);
+    }
+
+    blockquote {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      font-weight: 400;
+      color: #fff;
+      line-height: 1.7;
+      font-style: italic;
+      text-shadow: 0 0 20px rgba(0,200,255,0.2);
+    }
+
+    blockquote cite {
+      display: block;
+      margin-top: 16px;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      color: var(--halo-gold);
+      font-style: normal;
+      text-transform: uppercase;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 30px;
+      border-top: 1px solid var(--halo-border);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      color: #3a5a7a;
+      position: relative;
+      z-index: 1;
+    }
+
+    footer span {
+      color: var(--halo-blue);
+    }
+
+    /* SCAN LINE EFFECT */
+    @keyframes scanline {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(100vh); }
+    }
+
+    .scanline {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(transparent, rgba(0,200,255,0.05), transparent);
+      animation: scanline 8s linear infinite;
+      pointer-events: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+
+<div class="scanline"></div>
+
+<header>
+  <div class="spartan-emblem">⬡</div>
+  <h1>HALO <span>//</span> LEGACY</h1>
+  <p class="tagline">Finish the Fight &bull; Remember Reach &bull; The Reclaimer Saga</p>
+</header>
+
+<nav>
+  <a href="#lore">Lore</a>
+  <a href="#games">Games</a>
+  <a href="#characters">Characters</a>
+  <a href="#quote">Quotes</a>
+</nav>
+
+<main>
+
+  <!-- LORE -->
+  <section id="lore">
+    <p class="section-title">// Intel File 001</p>
+    <h2>The Universe</h2>
+    <div class="lore-block">
+      <p>
+        In the 26th century, humanity has expanded across the stars under the banner of the United Nations Space Command. 
+        But the cosmos are not empty. The <strong style="color:#fff">Covenant</strong> — a theocratic alliance of alien races — wages a genocidal holy war 
+        against mankind, driven by ancient prophecy and religious zealotry. 
+        Humanity's last hope lies not in fleets or armies, but in a single augmented supersoldier: 
+        <strong style="color:var(--halo-blue)">SPARTAN-117</strong> — the Master Chief.
+      </p>
+      <br>
+      <p>
+        Beneath the conflict lies a deeper mystery. Ancient ring-shaped megastructures orbit distant stars — 
+        the <strong style="color:#fff">Halo Array</strong>. Built by a long-vanished civilization called the 
+        <strong style="color:var(--halo-gold)">Forerunners</strong>, these rings are weapons of unimaginable scale, 
+        capable of extinguishing all sentient life in the galaxy. And something ancient stirs within them.
+      </p>
+    </div>
+  </section>
+
+  <!-- GAMES -->
+  <section id="games">
+    <p class="section-title">// Archive: Game Catalog</p>
+    <h2>The Series</h2>
+    <div class="games-grid">
+      <div class="game-card">
+        <div class="game-num">01</div>
+        <h3>Combat Evolved</h3>
+        <p>The ring. The flood. The beginning of everything.</p>
+        <span class="game-year">2001</span>
+      </div>
+      <div class="game-card">
+        <div class="game-num">02</div>
+        <h3>Halo 2</h3>
+        <p>Earth falls under siege. The Arbiter rises.</p>
+        <span class="game-year">2004</span>
+      </div>
+      <div class="game-card">
+        <div class="game-num">03</div>
+        <h3>Halo 3</h3>
+        <p>Finish the Fight. The trilogy ends.</p>
+        <span class="game-year">2007</span>
+      </div>
+      <div class="game-card">
+        <div class="game-num">04</div>
+        <h3>ODST</h3>
+        <p>New Mombasa. No Spartan. Just a soldier.</p>
+        <span class="game-year">2009</span>
+      </div>
+      <div class="game-card">
+        <div class="game-num">05</div>
+        <h3>Reach</h3>
+        <p>Remember Reach. Noble Team's last stand.</p>
+        <span class="game-year">2010</span>
+      </div>
+      <div class="game-card">
+        <div class="game-num">06</div>
+        <h3>Halo 4</h3>
+        <p>A new enemy. A new trilogy. The Didact awakens.</p>
+        <span class="game-year">2012</span>
+      </div>
+      <div class="game-card">
+        <div class="game-num">07</div>
+        <h3>Halo 5</h3>
+        <p>Guardians rise. Cortana's return changes everything.</p>
+        <span class="game-year">2015</span>
+      </div>
+      <div class="game-card">
+        <div class="game-num">08</div>
+        <h3>Infinite</h3>
+        <p>Open world. Grappleshot. The Chief returns to form.</p>
+        <span class="game-year">2021</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHARACTERS -->
+  <section id="characters">
+    <p class="section-title">// Personnel Dossier</p>
+    <h2>Key Personnel</h2>
+    <div class="chars-grid">
+      <div class="char-card">
+        <div class="char-icon">🪖</div>
+        <div>
+          <h3>Master Chief</h3>
+          <p>SPARTAN-117. John. The last of humanity's first generation of Spartans. Quiet. Unstoppable.</p>
+        </div>
+      </div>
+      <div class="char-card">
+        <div class="char-icon">🔵</div>
+        <div>
+          <h3>Cortana</h3>
+          <p>AI construct. Chief's partner. Brilliant, witty, and dangerously close to human.</p>
+        </div>
+      </div>
+      <div class="char-card">
+        <div class="char-icon">⚔️</div>
+        <div>
+          <h3>The Arbiter</h3>
+          <p>Thel 'Vadam. Once a Covenant zealot, now humanity's most unlikely ally.</p>
+        </div>
+      </div>
+      <div class="char-card">
+        <div class="char-icon">🎖️</div>
+        <div>
+          <h3>Sergeant Johnson</h3>
+          <p>SSGT Avery Johnson. Tough as nails, heart of gold. "Don't make a girl a promise..."</p>
+        </div>
+      </div>
+      <div class="char-card">
+        <div class="char-icon">🛡️</div>
+        <div>
+          <h3>Noble Six</h3>
+          <p>SPARTAN-B312. You. The silent hero of Reach. Hyper lethal. Forgotten by history.</p>
+        </div>
+      </div>
+      <div class="char-card">
+        <div class="char-icon">👁️</div>
+        <div>
+          <h3>The Gravemind</h3>
+          <p>Ancient. Hungry. The Flood's collective intelligence, patient beyond measure.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section id="quote">
+    <p class="section-title">// Transmission Intercepted</p>
+    <h2>Words of War</h2>
+    <div class="quote-block">
+      <blockquote>
+        "I am a monument to all your sins."
+        <cite>— The Gravemind, Halo 2</cite>
+      </blockquote>
+    </div>
+    <div class="quote-block">
+      <blockquote>
+        "Were it so easy."
+        <cite>— The Arbiter, Halo 3</cite>
+      </blockquote>
+    </div>
+    <div class="quote-block">
+      <blockquote>
+        "Wake me... when you need me."
+        <cite>— Master Chief, Halo 3</cite>
+      </blockquote>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Fan page — not affiliated with <span>343 Industries</span> or <span>Microsoft</span> &bull; Built with 💙 for the fans</p>
+</footer>
+
+</body>
+</html>
